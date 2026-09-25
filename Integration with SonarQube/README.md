@@ -141,15 +141,72 @@ Restart Jenkins if required.
 ---
 
 ## Step 7: Prepare Sample Maven Project
+### App.java
+```
+public class App {
 
+    public static void main(String[] args) {
+        System.out.println("Hello from Java Demo!");
+
+        int result = add(10, 20);
+        System.out.println("Result: " + result);
+    }
+
+    public static int add(int a, int b) {
+        return a + b;
+    }
+}
+```
 ### pom.xml (Ensure this exists)
 
 ```xml
-<properties>
-  <sonar.projectKey>java-demo</sonar.projectKey>
-  <sonar.projectName>Java Demo Project</sonar.projectName>
-  <sonar.host.url>http://sonarqube:9000</sonar.host.url>
-</properties>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>java-demo</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>Java Demo Project</name>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- SonarQube -->
+        <sonar.projectKey>java-demo</sonar.projectKey>
+        <sonar.projectName>Java Demo Project</sonar.projectName>
+        <sonar.host.url>http://sonarqube:9000</sonar.host.url>
+    </properties>
+
+    <build>
+        <plugins>
+
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+
+            <!-- SonarQube Maven Scanner -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.5.0.6356</version>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
 ```
 
 > Note: Project key must match the SonarQube project key.
